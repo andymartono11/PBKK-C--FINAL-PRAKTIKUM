@@ -53,10 +53,10 @@ php spark serve --host 127.0.0.1 --port 8094
 Buka http://127.0.0.1:8094/. Akun demo memakai email admin@tiketin.test, customer@tiketin.test, organizer@tiketin.test, dan officer@tiketin.test. 
 Akun demo (password semuanya Demo12345!):
 
-admin@tiketin.test: dashboard lengkap dan kelola pengguna
-organizer@tiketin.test: kelola event miliknya sendiri
-officer@tiketin.test: check-in tiket
-customer@tiketin.test: beli tiket
+  admin@tiketin.test: dashboard lengkap dan kelola pengguna
+  organizer@tiketin.test: kelola event miliknya sendiri
+  officer@tiketin.test: check-in tiket
+  customer@tiketin.test: beli tiket
 
 Seeder hanya membuat event demo ketika tabel event kosong.
 
