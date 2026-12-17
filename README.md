@@ -36,31 +36,82 @@ Pembayaran belum terhubung payment gateway. Jadwal seeder adalah data demo fikti
 
 PHP ^8.2, CodeIgniter ^4.7, MySQL/MariaDB, HTML/CSS, Bootstrap, JavaScript dan Composer. PDF dihasilkan PdfService aplikasi, bukan Dompdf. Beberapa aset frontend memerlukan internet.
 
-## Menjalankan lokal
+## Menjalankan di komputer baru (Windows)
 
-1. Clone repository dan jalankan `composer install`.
-2. Salin `.env.example` menjadi `.env`. Atur URL dan kredensial database sesuai lingkungan lokal.
-3. Buat database MySQL kosong sesuai `.env`. Contoh konfigurasi memakai `tiketin_quiz` dan port 3314.
-4. Pastikan ekstensi PHP intl, mbstring dan mysqli tersedia. Isi `demo.password` di `.env` untuk menentukan password akun demo.
-5. Jalankan perintah berikut:
+Panduan ini memakai XAMPP dan Composer. Contoh memakai PHP di `C:\xampp\php\php.exe`, MySQL port **3306**, dan aplikasi port **8094**. Anda dapat mengunduh source tanpa Git.
 
-```sh
-php spark migrate
-php spark db:seed DemoSeeder
-php spark serve --host 127.0.0.1 --port 8094
+### 1. Pasang alat
+
+1. Pasang [XAMPP untuk Windows](https://www.apachefriends.org/download.html) dengan **PHP 8.2 atau lebih baru** di `C:\xampp`.
+2. Pasang [Composer untuk Windows](https://getcomposer.org/download/). Ketika diminta lokasi PHP, pilih `C:\xampp\php\php.exe`.
+3. Buka XAMPP Control Panel, klik **Start** pada **MySQL** sampai hijau. Apache hanya diperlukan untuk membuka phpMyAdmin.
+4. Buka PowerShell dari menu Start. Jalankan `& 'C:\xampp\php\php.exe' -v` dan `composer --version`. Keduanya harus menampilkan versi. Jika Composer belum dikenal, buka ulang PowerShell.
+
+### 2. Unduh source
+
+1. Di [repository ini](https://github.com/andymartono11/PBKK-C--FINAL-PRAKTIKUM), pilih **Code → Download ZIP**.
+2. Ekstrak ZIP, misalnya ke `C:\Projects\TiketinDewa19`. Masuk ke folder yang berisi `composer.json`, `spark`, `app`, dan `public`.
+3. Klik bilah alamat File Explorer, ketik `powershell`, tekan Enter. Semua perintah di bawah dijalankan pada folder itu.
+4. Jalankan `composer install` dan tunggu sampai folder `vendor` muncul.
+
+### 3. Buat database dan atur aplikasi
+
+1. Jalankan `Copy-Item .env.example .env`. Buka `.env` dengan Notepad. Jika tersembunyi, aktifkan **View → Show → Hidden items** di File Explorer.
+2. Untuk XAMPP baru dengan MySQL port **3306** dan user root tanpa password, gunakan isi berikut:
+
+```ini
+CI_ENVIRONMENT = development
+app.baseURL = 'http://localhost:8094/'
+database.default.hostname = 127.0.0.1
+database.default.database = tiketin_quiz
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+app.appTimezone = Asia/Jakarta
+demo.password = Demo12345!
 ```
 
-Buka http://127.0.0.1:8094/. Akun demo memakai email admin@tiketin.test, customer@tiketin.test, organizer@tiketin.test, dan officer@tiketin.test. 
-Akun demo (password semuanya Demo12345!):
+3. Simpan file. Bila MySQL Anda memakai port atau password lain, sesuaikan dua nilai tersebut di `.env`. Port dapat dilihat di XAMPP Control Panel → **Config → Service and Port Settings**. Tetapkan password demo sebelum membuat akun.
+4. Nyalakan Apache di XAMPP untuk membuka [phpMyAdmin](http://localhost/phpmyadmin/). Klik **New**, isi nama `tiketin_quiz`, lalu **Create**. Biarkan database kosong. Apache boleh dihentikan sesudahnya; MySQL harus tetap berjalan.
 
-  admin@tiketin.test: dashboard lengkap dan kelola pengguna
-  organizer@tiketin.test: kelola event miliknya sendiri
-  officer@tiketin.test: check-in tiket
-  customer@tiketin.test: beli tiket
+### 4. Jalankan aplikasi
 
-Seeder hanya membuat event demo ketika tabel event kosong.
+Jalankan perintah berikut **satu per satu** di PowerShell pada folder proyek:
 
-Skrip start-db.cmd, start-app.cmd dan stop-db.cmd khusus Windows/XAMPP pada C:\xampp; periksa konfigurasi sebelum menjalankannya. Gunakan document root public/ pada web server.
+```powershell
+& 'C:\xampp\php\php.exe' -d extension=intl spark migrate
+& 'C:\xampp\php\php.exe' -d extension=intl spark db:seed DemoSeeder
+& 'C:\xampp\php\php.exe' -d extension=intl -S localhost:8094 -t public vendor/codeigniter4/framework/system/rewrite.php
+```
+
+Biarkan jendela PowerShell terakhir terbuka. Kunjungi [http://localhost:8094/](http://localhost:8094/). Untuk berhenti, tekan **Ctrl+C**. Lain kali, nyalakan MySQL dan jalankan **hanya perintah server terakhir**. Jangan ulangi seeder pada database yang sudah dipakai.
+
+Password keempat akun di bawah mengikuti `demo.password` ketika seeder pertama dijalankan (contoh: `Demo12345!`):
+
+| Email | Fungsi |
+|---|---|
+| `customer@tiketin.test` | Memesan tiket |
+| `admin@tiketin.test` | Mengelola data dan laporan |
+| `organizer@tiketin.test` | Mengelola event miliknya |
+| `officer@tiketin.test` | Check-in tiket |
+
+Untuk mencoba, masuk sebagai customer, pilih konser dan tiket, klik **Lanjut bayar**, pilih metode pembayaran demo, lalu buka **Tiket saya**. Pembayaran hanya simulasi.
+
+### Jika ada kendala
+
+| Gejala | Solusi |
+|---|---|
+| Composer tidak dikenal | Buka ulang PowerShell; pastikan Composer memakai PHP XAMPP. |
+| MySQL gagal Start | Periksa apakah port 3306 dipakai program lain. Samakan port yang dipakai XAMPP dengan `.env`. |
+| Gagal terhubung ke database | Pastikan MySQL hijau, database sudah dibuat, dan host, port, user, password pada `.env` benar. |
+| Ekstensi `intl` atau `mysqli` hilang | Buka `C:\xampp\php\php.ini`, aktifkan `extension=intl` dan `extension=mysqli` dengan menghapus tanda `;` di awal baris, simpan, lalu ulangi perintah. |
+| Halaman 500 | Periksa log terbaru di `writable/logs/`, hasil `composer install`, dan versi PHP minimal 8.2. |
+| Port 8094 terpakai | Ganti 8094 pada `app.baseURL` dan perintah server ke port lain yang sama. |
+| Error `Unknown column x.seat_id` | Hentikan server, jalankan `& 'C:\xampp\php\php.exe' -d extension=intl spark migrate`, lalu mulai lagi. |
+| Password demo salah | Periksa password saat seeder pertama dijalankan. Mengubah `.env` setelah akun dibuat tidak mengubah password akun lama. |
+
+Skrip `start-db.cmd`, `start-app.cmd`, dan `stop-db.cmd` memakai port MySQL 3314 khusus komputer pengembang. Untuk XAMPP baru, ikuti langkah manual di atas.
 
 ## Pengujian
 
