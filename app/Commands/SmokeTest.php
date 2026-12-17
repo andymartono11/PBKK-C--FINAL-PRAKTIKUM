@@ -14,6 +14,21 @@ class SmokeTest extends BaseCommand {
   $db->table('tickets')->insert(['event_id'=>1,'name'=>'Regular','price'=>100000,'quota'=>2]);
   $service=new BookingService($db);
   $assert=function($ok,$name){if(!$ok)throw new \RuntimeException("FAIL: $name");CLI::write("PASS: $name",'green');};
+  require_once APPPATH.'Database/Migrations/2026-12-17-000001_AddEticketSeat.php';
+  $legacy=\Config\Database::connect(['DBDriver'=>'SQLite3','database'=>':memory:','DBPrefix'=>'','DBDebug'=>true],false);
+  $legacy->query('CREATE TABLE etickets (id INTEGER PRIMARY KEY, token TEXT)');
+  $legacy->query("INSERT INTO etickets (id,token) VALUES (1,'legacy-ticket')");
+  $migration=new \App\Database\Migrations\AddEticketSeat(\Config\Database::forge($legacy));
+  $migration->up();$migration->up();
+  $old=$legacy->table('etickets')->get()->getRowArray();
+  $assert(array_key_exists('seat_id',$old)&&$old['seat_id']===null&&$old['token']==='legacy-ticket','Legacy migration adds seat_id without losing tickets and can run twice');
+  $legacy->query('CREATE TABLE seats (id INTEGER PRIMARY KEY, code TEXT)');
+  $joined=$legacy->table('etickets x')->select('x.*,s.code AS seat')->join('seats s','s.id=x.seat_id','left')->get()->getRowArray();
+  $assert($joined['seat']===null,'Legacy e-ticket seat join works after migration');
+  (new \App\Database\Migrations\AddEticketSeat(\Config\Database::forge($db)))->up();
+  $assert($db->fieldExists('seat_id','etickets'),'Migration also accepts current schema');
+  $pdf=\App\Services\PdfService::make('Laporan penjualan',['Dewa 19 — Surabaya',str_repeat('Nama konser panjang ',12).'END-OF-ROW']);
+  $assert(str_contains($pdf,'TiketinDewa19')&&!str_contains($pdf,'???')&&str_contains($pdf,'END-OF-ROW'),'PDF uses current branding and preserves long concert names');
   $ticket=fn()=>$db->table('tickets')->where('id',1)->get()->getRowArray();
   $service->book(1,1,2,'Test');$assert($ticket()['reserved']==2,'Reservation stock');
   try{$service->book(1,1,1,'Test');throw new \LogicException('Overselling accepted');}catch(\RuntimeException $e){$assert(true,'Reject overselling');}

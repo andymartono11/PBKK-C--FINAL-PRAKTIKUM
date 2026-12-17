@@ -3,18 +3,25 @@ namespace App\Services;
 /** Minimal PDF writer for local demo exports using a standard PDF font. */
 class PdfService {
  private static function text($s){
-  $s=preg_replace('/[^\x20-\x7e]/','?',(string)$s);
+  $s=self::plain($s);
   return str_replace(['\\','(',')'],['\\\\','\\(','\\)'],$s);
  }
+ private static function plain($s):string{
+  // Font PDF standar memakai ASCII; normalisasi tanda baca UTF-8 sebelum transliterasi.
+  $s=strtr((string)$s,['—'=>'-','–'=>'-','’'=>"'",'‘'=>"'",'“'=>'"','”'=>'"','…'=>'...']);
+  $ascii=iconv('UTF-8','ASCII//TRANSLIT//IGNORE',$s);
+  return preg_replace('/[^\x20-\x7e]/','?', $ascii===false?$s:$ascii);
+ }
  public static function make($title,array $lines,?string $token=null):string{
-  $pages=array_chunk($lines,32);if(!$pages)$pages=[[]];
+  $wrapped=[];foreach($lines as $line)foreach(explode("\n",wordwrap(self::plain($line),76,"\n",true)) as $part)$wrapped[]=$part;
+  $pages=array_chunk($wrapped,$token===null?32:20);if(!$pages)$pages=[[]];
   $objects=[1=>'<< /Type /Catalog /Pages 2 0 R >>',3=>'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];$kids=[];
   foreach($pages as $i=>$page){
    $pid=4+$i*2;$sid=$pid+1;$kids[]="$pid 0 R";
-   $content="0.07 0.23 0.45 rg 35 755 525 54 re f\n1 1 1 rg BT /F1 23 Tf 50 775 Td (TIKETIN) Tj ET\n0.07 0.23 0.45 rg BT /F1 18 Tf 50 720 Td (".self::text($title).") Tj ET\n0 0 0 rg\n";
+   $content="0.07 0.23 0.45 rg 35 755 525 54 re f\n1 1 1 rg BT /F1 23 Tf 50 775 Td (TiketinDewa19) Tj ET\n0.07 0.23 0.45 rg BT /F1 18 Tf 50 720 Td (".self::text($title).") Tj ET\n0 0 0 rg\n";
    $y=688;foreach($page as $line){$content.="BT /F1 11 Tf 50 $y Td (".self::text($line).") Tj ET\n";$y-=19;}
-   if($token!==null&&$i===0){$matrix=self::qr($token);$content.="1 1 1 rg 48 335 165 165 re f\n0 0 0 rg\n";foreach($matrix as $r=>$row)foreach($row as $c=>$v)if($v)$content.=(68+$c*5).' '.(355+(24-$r)*5)." 5 5 re f\n";}
-   $content.="BT /F1 9 Tf 50 35 Td (TIKETIN - Demo PBKK | ".($i+1)."/".count($pages).") Tj ET\n";
+   if($token!==null&&$i===0){$matrix=self::qr($token);$qrY=min(335,$y-180);$content.="1 1 1 rg 48 $qrY 165 165 re f\n0 0 0 rg\n";foreach($matrix as $r=>$row)foreach($row as $c=>$v)if($v)$content.=(68+$c*5).' '.($qrY+20+(24-$r)*5)." 5 5 re f\n";}
+   $content.="BT /F1 9 Tf 50 35 Td (TiketinDewa19 - Laporan & E-Ticket | ".($i+1)."/".count($pages).") Tj ET\n";
    $objects[$pid]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents $sid 0 R >>";
    $objects[$sid]='<< /Length '.strlen($content)." >>\nstream\n$content"."endstream";
   }

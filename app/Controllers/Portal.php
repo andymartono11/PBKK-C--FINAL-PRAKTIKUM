@@ -46,19 +46,25 @@ class Portal extends Controller {
  public function deleteTicket(){ $u=$this->auth(['admin','organizer']);return $this->action('manage',function()use($u){$t=$this->db->table('tickets')->where('id',(int)$this->post('id'))->get()->getRowArray();if(!$t)throw new \RuntimeException('Kategori tiket tidak ditemukan.');$this->allowedEvent($t['event_id'],$u);$this->svc->deleteTicket((int)$t['id']);},'Kategori tiket dihapus.');}
  public function deleteUser(){ $u=$this->auth(['admin']);return $this->action('manage',function()use($u){$id=(int)$this->post('id');if($id===(int)$u['id'])throw new \RuntimeException('Tidak bisa menghapus akun sendiri.');$this->svc->deleteUser($id);},'Pengguna dihapus.');}
  public function checkin(){ $u=$this->auth(['admin','organizer','officer']);return $this->action('manage',fn()=>$this->svc->checkin($this->post('token'),(int)$u['id'],$u['role']));}
- public function report(){ $u=$this->auth(['admin','organizer']);$b=$this->ordersQuery();$this->orderFilter($b);if($u['role']==='organizer')$b->where('e.owner_id',$u['id']);$rows=$b->get()->getResultArray();$f=fopen('php://temp','w+');fputcsv($f,['Booking','Event','Customer','Quantity','Total','Status']);foreach($rows as $r)fputcsv($f,[$r['code'],$r['event_name'],$r['customer'],$r['qty'],$r['total'],$r['status']]);rewind($f);$csv=stream_get_contents($f);fclose($f);return $this->response->download('laporan-tiketin.csv',$csv);}
+ public function report(){ $u=$this->auth(['admin','organizer']);$b=$this->ordersQuery();$this->orderFilter($b);if($u['role']==='organizer')$b->where('e.owner_id',$u['id']);$rows=$b->get()->getResultArray();$f=fopen('php://temp','w+');fwrite($f,"\xEF\xBB\xBF");fputcsv($f,['Booking','Konser','Lokasi','Jadwal Konser','Kategori Tiket','Pemesan','Peserta','Jumlah Tiket','Total (IDR)','Status']);foreach($rows as $r)fputcsv($f,[$r['code'],$r['event_name'],$r['venue'],$r['event_date'],$r['ticket_name'],$r['customer'],$r['attendee'],$r['qty'],$r['total'],$r['status']]);rewind($f);$csv=stream_get_contents($f);fclose($f);return $this->response->download('laporan-tiketindewa19.csv',$csv);}
  public function ticketPdf($id){
   $u=$this->auth(['customer']);$t=$this->db->table('etickets x')->select('x.*,b.code,b.attendee,e.name AS event_name,e.venue,e.event_date,t.name AS ticket_name,s.code AS seat')->join('seats s','s.id=x.seat_id','left')->join('bookings b','b.id=x.booking_id')->join('tickets t','t.id=b.ticket_id')->join('events e','e.id=t.event_id')->where(['x.id'=>$id,'b.user_id'=>$u['id'],'b.status'=>'Paid'])->get()->getRowArray();
   if(!$t)throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
   $pdf=\App\Services\PdfService::make('E-Ticket',[$t['event_name'],'Booking: '.$t['code'],'Peserta: '.$t['attendee'],'Kategori: '.$t['ticket_name'].($t['seat']?' - Kursi '.$t['seat']:' - Berdiri'),'Waktu: '.$t['event_date'],'Lokasi: '.$t['venue'],'Token: '.$t['token'],'Status: '.$t['status']],$t['token']);
-  return $this->response->download('tiket-'.$t['id'].'.pdf',$pdf);
+  return $this->response->download('tiketindewa19-'.$t['id'].'.pdf',$pdf);
  }
  public function reportPdf(){
   $u=$this->auth(['admin','organizer']);$b=$this->ordersQuery();$filter=$this->orderFilter($b);if($u['role']==='organizer')$b->where('e.owner_id',$u['id']);$rows=$b->get()->getResultArray();
   $ev=$filter['event']?($this->db->table('events')->select('name')->where('id',$filter['event'])->get()->getRow()->name??'-'):'Semua event';
   $lines=['Laporan penjualan | '.date('d-m-Y'),'Filter: '.($filter['status']?:'Semua status').' | '.$ev,'Total booking: '.count($rows),'Pendapatan: Rp'.number_format(array_sum(array_column(array_filter($rows,fn($r)=>$r['status']==='Paid'),'total')),0,',','.')];
-  foreach($rows as $r)$lines[]=substr($r['code'].' | '.$r['event_name'].' | '.$r['qty'].' tiket | Rp'.$r['total'].' | '.$r['status'],0,95);
-  return $this->response->download('laporan-tiketin.pdf',\App\Services\PdfService::make('Laporan penjualan',$lines));
+  foreach($rows as $r){
+   $lines[]=$r['code'].' | '.$r['status'].' | '.$r['qty'].' tiket | Rp'.number_format($r['total'],0,',','.');
+   $lines[]=$r['event_name'].' | '.$r['ticket_name'];
+   $lines[]='Lokasi: '.$r['venue'].' | '.$r['event_date'];
+   $lines[]='Pemesan: '.$r['customer'].' | Peserta: '.$r['attendee'];
+   $lines[]='';
+  }
+  return $this->response->download('laporan-tiketindewa19.pdf',\App\Services\PdfService::make('Laporan penjualan',$lines));
  }
 }
 
