@@ -15,7 +15,6 @@ Website: [tiketindewa19.kozow.com](https://tiketindewa19.kozow.com/) — alamat 
 
 - [Laporan final project dan pemetaan fitur wajib](docs/LAPORAN.md)
 - [Contoh laporan penjualan PDF dari aplikasi](docs/laporan-tiketin.pdf)
-- [Panduan deployment](DEPLOY-RUMAHWEB.md)
 - **Video demo:** [Tonton demo TiketinDewa19 di YouTube](https://youtu.be/hHfUKPNtYkQ). Video lokal tidak disertakan dalam repository source.
 
 Laporan final project memuat tabel ketentuan umum, teknologi rekomendasi, delapan fitur wajib, CRUD dua modul, transaksi dan rekap dari PDF, serta manfaat proyek sesuai gambar ketentuan tugas. Contoh PDF memuat lima booking dengan pendapatan Paid Rp4.260.000.

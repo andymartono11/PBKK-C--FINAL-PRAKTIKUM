@@ -11,7 +11,7 @@
 | Contributor | ricodotzed, sesuai informasi tim |
 | Collaborator | ricodotzed, sesuai informasi tim; status akses GitHub belum diverifikasi |
 | Repository tujuan | https://github.com/andymartono11/PBKK-C--FINAL-PRAKTIKUM |
-| Alamat deployment | https://tiketindewa19.kozow.com/ — proses upload, sesuai informasi tim |
+| Alamat situs | https://tiketindewa19.kozow.com/ — alamat terbaru dari tim; akses belum terverifikasi |
 | Video demo versi final | [link youtube](https://youtu.be/hHfUKPNtYkQ) |
 
 Dokumen ini disusun berdasarkan pemeriksaan source code lokal pada 16 Desember 2026 dan direvisi pada 17 Desember 2026 untuk memetakan seluruh bagian ketentuan yang ditandai pada gambar tugas. Lampiran PDF penjualan diperiksa melalui ekstraksi teks dan render satu halaman. Status implementasi dibedakan dari hasil pengujian langsung; ketersediaan website belum diverifikasi.
@@ -208,14 +208,6 @@ Command `ticketin:smoke` dijalankan pada salinan aplikasi di workspace terpisah,
 Pengujian ini belum mencakup login dan otorisasi melalui HTTP, render desktop/mobile, unduhan PDF di browser, pemindaian QR nyata, konkurensi MySQL, maupun akses domain publik. Pada revisi 17 Desember 2026, contoh PDF dari tim berhasil dibaca dan dirender; jumlah booking dan pendapatan dicocokkan dengan rincian pada bagian 9. Pemeriksaan lampiran ini tidak sama dengan pengujian endpoint unduhan. Keberadaan implementasi tidak disamakan dengan keberhasilan pengujian seluruh aplikasi.
 
 Skenario demo lanjutan: registrasi/login customer → cari kota → pilih konser dan kursi → pesan dan bayar simulasi → unduh e-ticket → login pengelola → CRUD event/kategori → filter dan unduh laporan → check-in → tunjukkan penolakan tiket yang dipakai ulang → logout. Tambahkan demonstrasi tampilan mobile.
-
-## 11. Instalasi dan deployment
-
-Pasang PHP sesuai composer.json beserta ekstensi yang diperlukan CodeIgniter dan driver database, MySQL/MariaDB, serta Composer. Jalankan `composer install`, buat `.env` dari contoh, isi URL dan kredensial lokal, siapkan database, kemudian jalankan migrasi dan `php spark db:seed DemoSeeder` pada database demo yang sesuai. Gunakan document root `public/`.
-
-Skrip lokal yang tersedia menggunakan lokasi XAMPP `C:\xampp`, port database 3314 dan server aplikasi 8094; sesuaikan dengan lingkungan pengguna. `start-app.cmd` menjalankan skema, migrasi dan seeder sehingga harus dipahami sebelum digunakan pada database berisi data penting. Petunjuk deployment ada pada `DEPLOY-RUMAHWEB.md`; direktori `deploy/` disediakan untuk hasil command ekspor SQL.
-
-Domain yang direncanakan adalah https://tiketindewa19.kozow.com/. Status masih proses upload berdasarkan informasi tim. Kredensial `.env`, password demo hasil ekspor, data database lokal, log dan paket deploy tidak dimasukkan ke repository publik.
 
 ## 11. Kesimpulan dan pengembangan berikutnya
 
