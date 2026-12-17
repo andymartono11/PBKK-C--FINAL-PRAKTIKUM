@@ -9,7 +9,7 @@ Aplikasi pemesanan tiket konser Dewa 19 berbasis CodeIgniter 4, dikembangkan dar
 
 Contributor dan collaborator yang dicantumkan tim: [ricodotzed](https://github.com/ricodotzed). Basis pengembangan: [tiketin-dewa-19](https://github.com/ricodotzed/tiketin-dewa-19).
 
-Website: [tiketindewa19.kozow.com](https://tiketindewa19.kozow.com/) — alamat terbaru dari tim; akses belum terverifikasi dari lingkungan ini.
+Website: [tiketindewa19.my.id](https://tiketindewa19.my.id/) — alamat terbaru dari tim; akses belum terverifikasi dari lingkungan ini.
 
 ## Dokumentasi
 
