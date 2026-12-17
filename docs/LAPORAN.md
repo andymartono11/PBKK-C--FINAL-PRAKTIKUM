@@ -11,7 +11,7 @@
 | Contributor | ricodotzed, sesuai informasi tim |
 | Collaborator | ricodotzed, sesuai informasi tim; status akses GitHub belum diverifikasi |
 | Repository tujuan | https://github.com/andymartono11/PBKK-C--FINAL-PRAKTIKUM |
-| Alamat deployment | https://tiketindewa19.my.id — proses upload, sesuai informasi tim |
+| Alamat deployment | https://tiketindewa19.kozow.com/ — proses upload, sesuai informasi tim |
 | Video demo versi final | [link youtube](https://youtu.be/hHfUKPNtYkQ) |
 
 Dokumen ini disusun berdasarkan pemeriksaan source code lokal pada 16 Desember 2026 dan direvisi pada 17 Desember 2026 untuk memetakan seluruh bagian ketentuan yang ditandai pada gambar tugas. Lampiran PDF penjualan diperiksa melalui ekstraksi teks dan render satu halaman. Status implementasi dibedakan dari hasil pengujian langsung; ketersediaan website belum diverifikasi.
@@ -47,7 +47,7 @@ Penghapusan data dengan riwayat transaksi dibatasi agar data pemesanan tetap ter
 | Database | MySQL | MySQL/MariaDB untuk aplikasi | schema.sql; app/Config/Database.php; contoh konfigurasi |
 | PDF generator | Dompdf / Laravel Dompdf | PdfService buatan aplikasi | Library berbeda dari rekomendasi; menghasilkan PDF penjualan dan e-ticket |
 | Version control | Git & GitHub | Git dan repository GitHub final project | [Repository TiketinDewa19](https://github.com/andymartono11/PBKK-C--FINAL-PRAKTIKUM) |
-| Deployment | Hosting / VPS | Konfigurasi dan panduan Rumahweb; target tiketindewa19.my.id | Proses upload menurut tim; layanan daring belum diverifikasi |
+| Deployment | Hosting / VPS | Domain tiketindewa19.kozow.com | Alamat terbaru dari tim; layanan daring belum diverifikasi |
 
 Teknologi pendukungnya adalah Composer untuk dependency dan SQLite dalam memori untuk smoke test. SQLite dipakai pada pengujian terisolasi, bukan dinyatakan sebagai pengganti database MySQL aplikasi.
 
@@ -215,11 +215,11 @@ Pasang PHP sesuai composer.json beserta ekstensi yang diperlukan CodeIgniter dan
 
 Skrip lokal yang tersedia menggunakan lokasi XAMPP `C:\xampp`, port database 3314 dan server aplikasi 8094; sesuaikan dengan lingkungan pengguna. `start-app.cmd` menjalankan skema, migrasi dan seeder sehingga harus dipahami sebelum digunakan pada database berisi data penting. Petunjuk deployment ada pada `DEPLOY-RUMAHWEB.md`; direktori `deploy/` disediakan untuk hasil command ekspor SQL.
 
-Domain yang direncanakan adalah https://tiketindewa19.my.id. Status masih proses upload berdasarkan informasi tim. Kredensial `.env`, password demo hasil ekspor, data database lokal, log dan paket deploy tidak dimasukkan ke repository publik.
+Domain yang direncanakan adalah https://tiketindewa19.kozow.com/. Status masih proses upload berdasarkan informasi tim. Kredensial `.env`, password demo hasil ekspor, data database lokal, log dan paket deploy tidak dimasukkan ke repository publik.
 
-## 12. Kesimpulan dan pengembangan berikutnya
+## 11. Kesimpulan dan pengembangan berikutnya
 
-### 12.1 Tabel report manfaat project bagi mahasiswa
+### 11.1 Tabel report manfaat project bagi mahasiswa
 
 | Manfaat pada gambar | Penerapan dalam TiketinDewa19 | Hasil/dokumentasi pendukung |
 |---|---|---|
@@ -228,13 +228,13 @@ Domain yang direncanakan adalah https://tiketindewa19.my.id. Status masih proses
 | Menghasilkan aplikasi relevan dengan kebutuhan Gen Z | Akses informasi konser, pilihan area/kursi dan tiket digital melalui web | Fitur customer serta UI konser; relevansi berupa tujuan desain, belum hasil survei pengguna |
 | Meningkatkan portofolio digital yang siap untuk dunia kerja | Source, dokumentasi, video demo dan contoh laporan PDF tersedia di repository | Artefak portofolio proyek; bukan klaim aplikasi telah siap produksi |
 
-### 12.2 Kesimpulan
+### 11.2 Kesimpulan
 
 TiketinDewa19 mengadaptasi TIKETIN menjadi aplikasi tiket konser dengan antarmuka Dewa 19, empat role, CRUD event/kategori, reservasi kursi, pembayaran simulasi, e-ticket, check-in dan ekspor laporan. Implementasinya mencakup kategori fitur wajib dalam ketentuan final project. Pengujian terisolasi menunjukkan 26 pemeriksaan aturan bisnis berhasil.
 
 Tautan video demo final tersedia pada bagian identitas proyek. Sebelum menyatakan aplikasi siap digunakan secara daring, tim perlu memverifikasi deployment, alur browser, tampilan responsif, hasil PDF dan transaksi pada MySQL. Pengembangan selanjutnya dapat mencakup konsistensi branding, integrasi payment gateway, pengiriman tiket melalui email, serta pengujian akses dan transaksi bersamaan.
 
-## 13. Sumber pemeriksaan
+## 12. Sumber pemeriksaan
 
 Sumber utama adalah file lokal `composer.json`, `composer.lock`, `app/Config/Routes.php`, `app/Config/Filters.php`, `app/Controllers/Portal.php`, `app/Services/BookingService.php`, `app/Services/PdfService.php`, `app/Views/portal.php`, `public/css/tiketin.css`, `app/Database/Seeds/DemoSeeder.php`, `schema.sql`, `app/Commands/SmokeTest.php` dan `start-app.cmd`. Identitas tim, contributor/collaborator dan status domain berasal dari informasi tim. Pemetaan ketentuan berasal dari gambar tugas yang disertakan.
 

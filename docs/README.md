@@ -65,7 +65,7 @@ if (!$t || $qty < 1 || $qty > $t['max_qty']
 | Database | MySQL/MariaDB | [Database.php](../app/Config/Database.php), [schema.sql](../schema.sql) |
 | PDF generator | `PdfService` buatan proyek | [PdfService.php](../app/Services/PdfService.php); proyek tidak memasang Dompdf |
 | Version control | Git dan GitHub | [repository ini](https://github.com/andymartono11/PBKK-C--FINAL-PRAKTIKUM) |
-| Deployment | Panduan hosting Rumahweb | [DEPLOY-RUMAHWEB.md](../DEPLOY-RUMAHWEB.md); status domain perlu diperiksa terpisah |
+| Domain aplikasi | [tiketindewa19.kozow.com](https://tiketindewa19.kozow.com/) | Alamat terbaru dari tim; akses belum terverifikasi dari lingkungan ini |
 
 ## Mengikuti satu transaksi dari awal sampai akhir
 
